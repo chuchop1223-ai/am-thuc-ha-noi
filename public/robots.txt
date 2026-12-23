@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chuchop1223-ai.github.io/am-thuc-ha-noi/sitemap.xml
