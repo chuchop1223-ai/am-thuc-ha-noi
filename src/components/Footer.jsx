@@ -18,6 +18,16 @@ export default function Footer({ t, onSelectCategory }) {
             <p style={{ color: 'var(--ink-on-dark-muted)', fontSize: '0.9rem', maxWidth: '46ch', margin: 0 }}>
               {t.footerTagline}
             </p>
+            <p
+              style={{
+                margin: '0.85rem 0 0',
+                fontSize: '0.88rem',
+                color: 'var(--ink-on-dark)',
+              }}
+            >
+              {t.footerAdminLabel}{' '}
+              <strong style={{ color: 'var(--accent-mustard-soft)' }}>{t.footerAdminName}</strong>
+            </p>
           </div>
 
           <div>
@@ -68,7 +78,7 @@ export default function Footer({ t, onSelectCategory }) {
 
         <div className="footer-bottom">
           <span>{t.footerMadeWith}</span>
-          <span>Hà Nội · Việt Nam</span>
+          <span>© 2026 {t.footerAdminName} · Hà Nội, Việt Nam</span>
         </div>
       </div>
     </footer>

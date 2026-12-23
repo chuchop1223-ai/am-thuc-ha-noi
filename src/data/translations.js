@@ -119,6 +119,8 @@ export const translations = {
     footerCultureNote:
       'Khuyên bạn nên thưởng thức món sáng trước 9h, dạo bộ Hồ Gươm buổi chiều và giữ một khoảng bụng trống cho bữa tối phố cổ.',
     footerMadeWith: 'Thiết kế theo phong cách Phố Cổ Hà Nội hoài niệm · Lưu dữ liệu tự động trên trình duyệt.',
+    footerAdminLabel: 'Quản trị trang web:',
+    footerAdminName: 'Gia đình 12A04',
     flavorLabels: {
       savory: 'Đậm đà',
       aroma: 'Hương thơm',
@@ -246,6 +248,8 @@ export const translations = {
     footerCultureNote:
       'Start early before 9 AM for breakfast classics, stroll around Hoan Kiem Lake in the afternoon, and save room for sizzling dinner specialties.',
     footerMadeWith: 'Crafted in nostalgic Hanoi Old Quarter style · Auto-saved locally in your browser.',
+    footerAdminLabel: 'Managed by:',
+    footerAdminName: 'Gia đình 12A04',
     flavorLabels: {
       savory: 'Savory Depth',
       aroma: 'Herbal Aroma',
