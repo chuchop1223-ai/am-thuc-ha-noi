@@ -1,4 +1,4 @@
-# Hương Vị Kinh Kỳ — Tinh Hoa Ẩm Thực Phố Cổ Hà Nội
+# Hương vị người Hà Nội cũ — 27 Món Ngon Phố Cổ
 
 **Trang web công khai:** https://chuchop1223-ai.github.io/am-thuc-ha-noi/  
 **Quản trị trang web:** Gia đình 12A04

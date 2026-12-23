@@ -1,7 +1,7 @@
 export const translations = {
   vi: {
-    brandTitle: 'Hương Vị Kinh Kỳ',
-    brandSubtitle: 'Ẩm thực Phố Cổ Hà Nội',
+    brandTitle: 'Hương vị người Hà Nội cũ',
+    brandSubtitle: 'Ẩm thực Phố Cổ · Nếp xưa Tràng An',
     navCatalog: 'Món ngon Hà Nội',
     navSeasons: 'Quà bốn mùa',
     navReviews: 'Cảm nhận',
@@ -129,8 +129,8 @@ export const translations = {
     },
   },
   en: {
-    brandTitle: 'Hanoi Heritage Flavors',
-    brandSubtitle: 'Old Quarter Culinary Guide',
+    brandTitle: 'Flavors of Old Hanoi',
+    brandSubtitle: 'Old Quarter · Classic Recipes',
     navCatalog: 'Signature Dishes',
     navSeasons: 'Four Seasons',
     navReviews: 'Reviews',
