@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { dishes } from './data/dishes';
+import { sampleReviews } from './data/reviews';
 import { translations } from './data/translations';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import DishCard from './components/DishCard';
 import DishModal from './components/DishModal';
 import SeasonalCorner from './components/SeasonalCorner';
+import ReviewsSection from './components/ReviewsSection';
 import FoodTourDrawer from './components/FoodTourDrawer';
 import Footer from './components/Footer';
 
@@ -14,6 +16,7 @@ const STORAGE_KEYS = {
   lang: 'hn_food_lang',
   favorites: 'hn_food_favorites',
   tour: 'hn_food_tour',
+  reviews: 'hn_food_reviews',
 };
 
 const CATEGORIES = ['all', 'noodles', 'banhmi', 'xoi', 'classics', 'snacks'];
@@ -45,6 +48,7 @@ export default function App() {
       { dishId: 'bun-cha', slot: 'lunch', note: '' },
     ])
   );
+  const [userReviews, setUserReviews] = useState(() => readStorage(STORAGE_KEYS.reviews, []));
 
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedMeal, setSelectedMeal] = useState('all');
@@ -80,6 +84,25 @@ export default function App() {
       // Ignore storage write failure
     }
   }, [tourItems]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(userReviews));
+    } catch {
+      // Ignore storage write failure
+    }
+  }, [userReviews]);
+
+  const allReviews = useMemo(() => [...userReviews, ...sampleReviews], [userReviews]);
+
+  const handleAddReview = (newReview) => {
+    setUserReviews((prev) => [newReview, ...prev]);
+    showToast(t.reviewSavedToast);
+  };
+
+  const handleDeleteReview = (reviewId) => {
+    setUserReviews((prev) => prev.filter((item) => item.id !== reviewId));
+  };
 
   const showToast = (msg) => {
     setToastMsg(msg);
@@ -312,6 +335,16 @@ export default function App() {
         </section>
 
         <SeasonalCorner t={t} lang={lang} />
+
+        <ReviewsSection
+          t={t}
+          lang={lang}
+          dishes={dishes}
+          reviews={allReviews}
+          onAddReview={handleAddReview}
+          onDeleteReview={handleDeleteReview}
+          onOpenDish={setActiveDish}
+        />
       </main>
 
       <Footer
@@ -327,6 +360,7 @@ export default function App() {
         t={t}
         isFavorite={activeDish ? favorites.includes(activeDish.id) : false}
         tourSlot={activeDishTourSlot}
+        reviews={activeDish ? allReviews.filter((r) => r.dishId === activeDish.id) : []}
         onClose={() => setActiveDish(null)}
         onToggleFavorite={handleToggleFavorite}
         onSetTourSlot={handleAddOrMoveTour}

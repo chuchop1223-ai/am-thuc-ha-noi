@@ -30,6 +30,9 @@ export default function Header({
           <a href="#seasons" className="nav-link">
             {t.navSeasons}
           </a>
+          <a href="#reviews" className="nav-link">
+            {t.navReviews}
+          </a>
           <button
             type="button"
             className="nav-link"

@@ -50,6 +50,9 @@ export default function Footer({ t, onSelectCategory }) {
                   {t.categories.snacks}
                 </a>
               </li>
+              <li>
+                <a href="#reviews">{t.navReviews}</a>
+              </li>
             </ul>
           </div>
 

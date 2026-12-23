@@ -6,7 +6,9 @@ import {
   ExternalLink,
   Heart,
   MapPin,
+  Quote,
   Sparkles,
+  Star,
   Utensils,
   X,
 } from 'lucide-react';
@@ -19,6 +21,7 @@ export default function DishModal({
   t,
   isFavorite,
   tourSlot,
+  reviews = [],
   onClose,
   onToggleFavorite,
   onSetTourSlot,
@@ -247,6 +250,44 @@ export default function DishModal({
               ))}
             </div>
           </div>
+
+          {reviews.length > 0 && (
+            <div>
+              <h4
+                style={{
+                  margin: '0 0 0.85rem',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.22rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                }}
+              >
+                <Quote size={18} color="var(--accent-mustard)" />
+                {t.modalReviewsTitle}
+              </h4>
+              <div style={{ display: 'grid', gap: '0.75rem' }}>
+                {reviews.map((rev) => (
+                  <div key={rev.id} className="modal-review-item">
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <strong style={{ fontSize: '0.9rem' }}>
+                        {lang === 'vi' ? rev.titleVi : rev.titleEn}
+                      </strong>
+                      <span className="review-stars" aria-label={`${rev.rating}/5`}>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <Star key={n} size={12} fill={n <= rev.rating ? 'currentColor' : 'none'} />
+                        ))}
+                      </span>
+                    </div>
+                    <p>{lang === 'vi' ? rev.bodyVi : rev.bodyEn}</p>
+                    <div style={{ marginTop: '0.45rem', fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                      — <strong>{rev.author}</strong> · {lang === 'vi' ? rev.roleVi : rev.roleEn}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
