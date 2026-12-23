@@ -1,0 +1,21 @@
+{
+  "name": "am-thuc-ha-noi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Trang web giới thiệu tinh hoa ẩm thực phố cổ Hà Nội với lịch trình Food Tour và song ngữ Việt - Anh",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}
