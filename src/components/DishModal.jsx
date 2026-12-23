@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import {
   BookOpen,
+  ChefHat,
   Clock,
   Copy,
   ExternalLink,
@@ -12,6 +13,7 @@ import {
   Utensils,
   X,
 } from 'lucide-react';
+import { dishPreparations } from '../data/preparations';
 
 const MEAL_SLOTS = ['morning', 'lunch', 'afternoon', 'evening'];
 
@@ -44,6 +46,8 @@ export default function DishModal({
   const ingredients = lang === 'vi' ? dish.ingredientsVi : dish.ingredientsEn;
   const tip = lang === 'vi' ? dish.tipVi : dish.tipEn;
   const district = lang === 'vi' ? dish.districtVi : dish.districtEn;
+  const prep = dishPreparations[dish.id] || null;
+  const prepSteps = prep ? (lang === 'vi' ? prep.stepsVi : prep.stepsEn) : [];
 
   const handleCopyAddress = async (address) => {
     try {
@@ -195,6 +199,49 @@ export default function DishModal({
             </strong>
             <span>{tip}</span>
           </div>
+
+          {prep && prepSteps.length > 0 && (
+            <div className="info-panel prep-panel">
+              <h4>
+                <ChefHat size={18} color="var(--accent-terracotta)" />
+                {t.modalPrepTitle}
+              </h4>
+              <div className="prep-meta-row">
+                <span className="prep-pill">
+                  <Clock size={12} />
+                  {t.modalPrepTimeLabel}: {lang === 'vi' ? prep.prepTimeVi : prep.prepTimeEn}
+                </span>
+                <span className="prep-pill heritage">
+                  <MapPin size={12} />
+                  {lang === 'vi' ? prep.heritageVi : prep.heritageEn}
+                </span>
+              </div>
+              <ol className="prep-steps-list">
+                {prepSteps.map((step, index) => {
+                  const sepIndex = step.indexOf(': ');
+                  const heading = sepIndex > 0 ? step.slice(0, sepIndex) : '';
+                  const detail = sepIndex > 0 ? step.slice(sepIndex + 2) : step;
+                  return (
+                    <li key={step} className="prep-step-item">
+                      <span className="prep-step-num" aria-hidden="true">
+                        {index + 1}
+                      </span>
+                      <p className="prep-step-text">
+                        {heading ? (
+                          <>
+                            <strong>{heading}: </strong>
+                            {detail}
+                          </>
+                        ) : (
+                          step
+                        )}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          )}
 
           <div>
             <h4
